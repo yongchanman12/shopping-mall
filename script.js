@@ -34,8 +34,273 @@ searchBtn.addEventListener('click', () => {
 
 // ===== Wishlist Functionality =====
 wishlistBtn.addEventListener('click', () => {
-    alert('위시리스트 페이지가 준비 중입니다.');
+    // 로컬스토리지에서 위시리스트 가져오기
+    const wishlist = JSON.parse(localStorage.getItem('bellaWishlist') || '[]');
+    
+    if (wishlist.length === 0) {
+        showNotification('위시리스트가 비어있습니다. 상품을 추가해보세요!');
+        return;
+    }
+    
+    // 위시리스트 모달 표시
+    showWishlistModal(wishlist);
 });
+
+// 위시리스트 모달 표시 함수
+function showWishlistModal(wishlistIds) {
+    // 기존 모달 제거
+    const existingModal = document.querySelector('.wishlist-modal');
+    if (existingModal) {
+        existingModal.remove();
+    }
+    
+    // 위시리스트 상품들 가져오기
+    const wishlistProducts = products.filter(p => wishlistIds.includes(p.id));
+    
+    // 모달 생성
+    const modal = document.createElement('div');
+    modal.className = 'wishlist-modal';
+    modal.innerHTML = `
+        <div class="wishlist-modal-content">
+            <button class="wishlist-modal-close">&times;</button>
+            <h2>위시리스트 (${wishlistProducts.length})</h2>
+            <div class="wishlist-products-grid">
+                ${wishlistProducts.map(product => `
+                    <div class="wishlist-product-card" data-id="${product.id}">
+                        <div class="wishlist-product-image">
+                            ${product.images && product.images[0] 
+                                ? `<img src="${product.images[0]}" alt="${product.name}">`
+                                : `<div class="wishlist-placeholder" style="background: linear-gradient(145deg, ${product.gradient ? product.gradient[0] : '#F5E6E0'}, ${product.gradient ? product.gradient[1] : '#E8D5D0'});">${product.name}</div>`
+                            }
+                        </div>
+                        <div class="wishlist-product-info">
+                            <h3>${product.name}</h3>
+                            <p class="wishlist-product-price">${formatPrice(product.price)}</p>
+                            <div class="wishlist-product-actions">
+                                <button class="btn-add-cart-wishlist" data-id="${product.id}">장바구니 담기</button>
+                                <button class="btn-remove-wishlist" data-id="${product.id}">제거</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+            <div class="wishlist-modal-footer">
+                <button class="btn-close-wishlist">닫기</button>
+            </div>
+        </div>
+    `;
+    
+    // 스타일 추가
+    modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        padding: 20px;
+    `;
+    
+    const content = modal.querySelector('.wishlist-modal-content');
+    content.style.cssText = `
+        background-color: white;
+        border-radius: 8px;
+        padding: 30px;
+        max-width: 900px;
+        width: 100%;
+        max-height: 80vh;
+        overflow-y: auto;
+        position: relative;
+    `;
+    
+    const closeBtn = modal.querySelector('.wishlist-modal-close');
+    closeBtn.style.cssText = `
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 24px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #666;
+    `;
+    
+    const grid = modal.querySelector('.wishlist-products-grid');
+    grid.style.cssText = `
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+    `;
+    
+    const productCards = modal.querySelectorAll('.wishlist-product-card');
+    productCards.forEach(card => {
+        card.style.cssText = `
+            border: 1px solid #e8e4e0;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.2s;
+        `;
+        card.addEventListener('mouseenter', () => {
+            card.style.transform = 'translateY(-4px)';
+        });
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'translateY(0)';
+        });
+        
+        const image = card.querySelector('.wishlist-product-image');
+        image.style.cssText = `
+            aspect-ratio: 3/4;
+            overflow: hidden;
+        `;
+        const img = image.querySelector('img');
+        if (img) {
+            img.style.cssText = `
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            `;
+        }
+        const placeholder = image.querySelector('.wishlist-placeholder');
+        if (placeholder) {
+            placeholder.style.cssText = `
+                width: 100%;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #999;
+                font-size: 0.8rem;
+                padding: 10px;
+                text-align: center;
+            `;
+        }
+        
+        const info = card.querySelector('.wishlist-product-info');
+        info.style.cssText = `
+            padding: 15px;
+        `;
+        const title = info.querySelector('h3');
+        title.style.cssText = `
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: #333;
+        `;
+        const price = info.querySelector('.wishlist-product-price');
+        price.style.cssText = `
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c2c2c;
+            margin-bottom: 12px;
+        `;
+        const actions = info.querySelector('.wishlist-product-actions');
+        actions.style.cssText = `
+            display: flex;
+            gap: 8px;
+        `;
+        
+        const addCartBtn = card.querySelector('.btn-add-cart-wishlist');
+        addCartBtn.style.cssText = `
+            flex: 1;
+            padding: 8px 12px;
+            background-color: #2c2c2c;
+            color: white;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        `;
+        addCartBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const productId = e.target.dataset.id;
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                let cart = JSON.parse(localStorage.getItem('bellaCart') || '[]');
+                const existingIndex = cart.findIndex(item => item.productId === product.id);
+                if (existingIndex > -1) {
+                    cart[existingIndex].quantity += 1;
+                } else {
+                    cart.push({
+                        productId: product.id,
+                        name: product.name,
+                        price: product.price,
+                        quantity: 1
+                    });
+                }
+                localStorage.setItem('bellaCart', JSON.stringify(cart));
+                updateCartCount();
+                showNotification('장바구니에 추가되었습니다.');
+            }
+        });
+        
+        const removeBtn = card.querySelector('.btn-remove-wishlist');
+        removeBtn.style.cssText = `
+            flex: 1;
+            padding: 8px 12px;
+            background-color: white;
+            color: #c75050;
+            border: 1px solid #c75050;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        `;
+        removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const productId = e.target.dataset.id;
+            let wishlist = JSON.parse(localStorage.getItem('bellaWishlist') || '[]');
+            wishlist = wishlist.filter(id => id !== productId);
+            localStorage.setItem('bellaWishlist', JSON.stringify(wishlist));
+            showNotification('위시리스트에서 제거되었습니다.');
+            // 모달 새로고침
+            modal.remove();
+            showWishlistModal(wishlist);
+        });
+    });
+    
+    const footer = modal.querySelector('.wishlist-modal-footer');
+    footer.style.cssText = `
+        text-align: center;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #e8e4e0;
+    `;
+    
+    const closeFooterBtn = modal.querySelector('.btn-close-wishlist');
+    closeFooterBtn.style.cssText = `
+        padding: 10px 30px;
+        background-color: #2c2c2c;
+        color: white;
+        border: none;
+        border-radius: 2px;
+        cursor: pointer;
+        font-size: 0.9rem;
+    `;
+    closeFooterBtn.addEventListener('click', () => {
+        modal.remove();
+    });
+    
+    // 모달 닫기 기능
+    closeBtn.addEventListener('click', () => {
+        modal.remove();
+    });
+    
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.remove();
+        }
+    });
+    
+    document.body.appendChild(modal);
+}
+
+// 가격 포맷팅 함수
+function formatPrice(price) {
+    return new Intl.NumberFormat('ko-KR').format(price) + '원';
+}
 
 wishlistBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
