@@ -1,0 +1,179 @@
+{
+  "products": [
+    {
+      "id": "dress-001",
+      "name": "실크 블렌드 셔츠 드레스",
+      "brand": "BELLA",
+      "price": 189000,
+      "originalPrice": null,
+      "category": "드레스",
+      "description": "고급스러운 실크 블렌드 소재로 만든 셔츠 드레스입니다. 우아한 실루엣과 편안한 착용감을 자랑하며, 오피스와 캐주얼 모두 어울리는 versatile한 아이템입니다.",
+      "sizes": ["XS", "S", "M", "L"],
+      "colors": [
+        {"name": "아이보리", "hex": "#FFFFF0"},
+        {"name": "베이지", "hex": "#D4C5B9"}
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600&h=800&fit=crop"
+      ],
+      "badge": "new",
+      "stock": 24
+    },
+    {
+      "id": "skirt-001",
+      "name": "플리츠 미디 스커트",
+      "brand": "BELLA",
+      "price": 129000,
+      "originalPrice": null,
+      "category": "스커트",
+      "description": "우아한 플리츠 디테일이 돋보이는 미디 길이 스커트입니다. 움직일 때마다 흐르는 듯한 실루엣이 여성스러운 무드를 연출합니다.",
+      "sizes": ["XS", "S", "M", "L"],
+      "colors": [
+        {"name": "블랙", "hex": "#000000"},
+        {"name": "네이비", "hex": "#000080"},
+        {"name": "카멜", "hex": "#C19A6B"}
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1583496661160-fb5886a0uj49?w=600&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1583496661160-fb5886610d58?w=600&h=800&fit=crop"
+      ],
+      "badge": null,
+      "stock": 18
+    },
+    {
+      "id": "knit-001",
+      "name": "캐시미어 니트 가디건",
+      "brand": "BELLA",
+      "price": 181300,
+      "originalPrice": 259000,
+      "category": "니트",
+      "description": "부드러운 캐시미어 블렌드 소재의 니트 가디건입니다. 가벼우면서도 보온성이 뛰어나며, 레이어드하기 좋은 아이템입니다.",
+      "sizes": ["S", "M", "L"],
+      "colors": [
+        {"name": "핑크베이지", "hex": "#F5E6E0"},
+        {"name": "그레이", "hex": "#808080"},
+        {"name": "아이보리", "hex": "#FFFFF0"}
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&h=800&fit=crop"
+      ],
+      "badge": "sale",
+      "stock": 12
+    },
+    {
+      "id": "bag-001",
+      "name": "레더 크로스백",
+      "brand": "BELLA",
+      "price": 349000,
+      "originalPrice": null,
+      "category": "백",
+      "description": "정교한 마감의 genuine leather 크로스백입니다. 수납력이 좋고 데일리하게 사용하기 좋은 사이즈입니다.",
+      "sizes": ["ONE"],
+      "colors": [
+        {"name": "블랙", "hex": "#000000"},
+        {"name": "브라운", "hex": "#8B4513"},
+        {"name": "버건디", "hex": "#800020"}
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=600&h=800&fit=crop"
+      ],
+      "badge": null,
+      "stock": 8
+    },
+    {
+      "id": "blouse-001",
+      "name": "레이스 트림 블라우스",
+      "brand": "BELLA",
+      "price": 99000,
+      "originalPrice": null,
+      "category": "블라우스",
+      "description": "섬세한 레이스 트림이 포인트인 블라우스입니다. 로맨틱한 무드를 더해주는 아이템으로, 스커트나 슬랙스와 매치하기 좋습니다.",
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": [
+        {"name": "화이트", "hex": "#FFFFFF"},
+        {"name": "라이트핑크", "hex": "#FFB6C1"}
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=600&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=600&h=800&fit=crop"
+      ],
+      "badge": "new",
+      "stock": 32
+    },
+    {
+      "id": "outer-001",
+      "name": "울 블렌드 코트",
+      "brand": "BELLA",
+      "price": 459000,
+      "originalPrice": null,
+      "category": "아우터",
+      "description": "고급 울 블렌드 소재로 만든 오버사이즈 코트입니다. 클래식한 디자인으로 여러 시즌 동안 오랫동안 착용하실 수 있습니다.",
+      "sizes": ["S", "M", "L"],
+      "colors": [
+        {"name": "카멜", "hex": "#C19A6B"},
+        {"name": "차콜", "hex": "#36454F"},
+        {"name": "베이지", "hex": "#D4C5B9"}
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?w=600&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1544923246-77307dd628b5?w=600&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?w=600&h=800&fit=crop"
+      ],
+      "badge": null,
+      "stock": 6
+    },
+    {
+      "id": "shoes-001",
+      "name": "레더 로퍼",
+      "brand": "BELLA",
+      "price": 219000,
+      "originalPrice": null,
+      "category": "슈즈",
+      "description": "편안한 착화감의 레더 로퍼입니다. 데일리로 착용하기 좋은 클래식한 디자인입니다.",
+      "sizes": ["225", "230", "235", "240", "245"],
+      "colors": [
+        {"name": "블랙", "hex": "#000000"},
+        {"name": "브라운", "hex": "#8B4513"}
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=600&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=600&h=800&fit=crop"
+      ],
+      "badge": null,
+      "stock": 15
+    },
+    {
+      "id": "dress-002",
+      "name": "플라워 프린트 드레스",
+      "brand": "BELLA",
+      "price": 159000,
+      "originalPrice": 199000,
+      "category": "드레스",
+      "description": "로맨틱한 플라워 프린트가 돋보이는 미디 드레스입니다. 특별한 자리나 데이트룩으로 추천합니다.",
+      "sizes": ["XS", "S", "M", "L"],
+      "colors": [
+        {"name": "핑크플라워", "hex": "#FFC0CB"},
+        {"name": "블루플라워", "hex": "#ADD8E6"}
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&h=800&fit=crop",
+        "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=800&fit=crop"
+      ],
+      "badge": "sale",
+      "stock": 9
+    }
+  ],
+  "categories": [
+    {"name": "드레스", "image": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=300&h=400&fit=crop"},
+    {"name": "블라우스", "image": "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=300&h=400&fit=crop"},
+    {"name": "아우터", "image": "https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?w=300&h=400&fit=crop"},
+    {"name": "스커트", "image": "https://images.unsplash.com/photo-1583496661160-fb5886610d58?w=300&h=400&fit=crop"},
+    {"name": "슈즈", "image": "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=300&h=400&fit=crop"},
+    {"name": "백", "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=300&h=400&fit=crop"}
+  ]
+}
